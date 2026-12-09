@@ -247,11 +247,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 <nav class="tabs" id="tabs"></nav>
 <section class="menu" id="menu" hidden></section>
 <div class="foot">
-  Datasheets: Wahapedia and BSData, 40k 11th ed, T'au Faction Pack (Oct 2026). Detachment: <span id="footDet"></span>. Rules are short reminders, not full text.
+  Datasheets: Wahapedia and BSData, 40k 11th ed, T'au Faction Pack + December 2026 update (MFM v1.7). Detachment: <span id="footDet"></span>. Rules are short reminders, not full text.
   Cyan chips / ochre numbers = modifiers the app applied. <b style="color:var(--ochre)">Ochre-tagged</b> abilities are ones you still have to remember yourself.
   <br><br><button id="reset">Reset game (models, wounds, round 1, secondaries)</button>
   <br><br><button id="switchBtn2" style="color:var(--cyan)">Switch army list</button>
-  <br><br>Build: 10 Dec 2026 · "Unit destroyed" button on every unit, points-lost counter
+  <br><br>Build: 10 Dec 2026 · December points in every list, new Retaliation list
 </div>
 
 <script>
@@ -345,13 +345,9 @@ const W = {
 // stats: [M,T,Sv,W,Ld,OC,Inv]
 // tags: ftgg (can be Guided), ml (has MARKERLIGHT), tau (T'au Empire keyword, Kauyon applies), epc (battlesuit character +6"), kroot
 const UNITS_RET = [
- {id:"breachers",name:"Breacher Team",role:"Battleline",pts:140,tags:["ftgg","ml","tau"],
+ {id:"breachers",name:"Breacher Team",role:"Battleline",pts:80,tags:["ftgg","ml","tau"],
   buffs:[{key:"bnc",label:"Target within range of an objective (Breach and Clear)",chip:"Re-roll wounds",ranged:["+Re-roll wounds"],melee:["+Re-roll wounds"]}],
   stats:["6\"","3","4+","1","7+","2","–"],
-  leader:{name:"Cadre Fireblade",stats:["6\"","3","4+","5","7+","1","–"],W:5,weapons:{fireblade_rifle:1,ccw_fb:1},
-    ab:[["Volley Fire","+1 Attack on every ranged weapon in this unit while he leads (applied).","auto"],
-        ["Crack Shot","His own ranged attacks: AP becomes -3 on a Critical Wound.","man"],
-        ["2 Shield Drones","+2 W on the Fireblade (applied: W5).","auto"]]},
   groups:[
     {id:"ui",name:"Breacher Shas'ui",lbl:"guardian drone · gun drone",count:1,max:1,W:1,weapons:{pulse_blaster:1,pulse_pistol:1,gun_drone:1,ccw1:1}},
     {id:"fw",name:"Breacher Fire Warriors",count:9,max:9,W:1,weapons:{pulse_blaster:1,pulse_pistol:1,ccw1:1}}],
@@ -368,6 +364,7 @@ const UNITS_RET = [
   stats:["10\"","5","3+","5","7+","2","–"],
   leader:{name:"Commander in Enforcer Battlesuit",stats:["8\"","5","2+","8","7+","2","4+"],W:8,weapons:{cib_std:1,cib_oc:1,plasma_rifle_enf:1,fists_cmdr:1},
     ab:[["Enforcer Commander","Enemy ranged attacks at this unit: worsen their AP by 1 while he leads.","man"],
+        ["Warlord · Strategic Commander","Start of each battle round: gain 1CP while he is your Warlord.","man"],
         ["Starflare Ignition System","End of your opponent's turn, if the unit isn't in engagement range: remove it into Strategic Reserves.","man"],
         ["Shield Generator","4+ invulnerable on the Commander only.","auto"],
         ["Battlesuit Support System","Unit may shoot after Falling Back, but only the Commander fires.","man"],
@@ -387,7 +384,8 @@ const UNITS_RET = [
   stats:["10\"","5","3+","5","7+","2","4+"],
   leader:{name:"Commander Farsight",stats:["10\"","5","2+","8","6+","2","4+"],W:8,weapons:{hi_plasma:1,dawn_strike:1,dawn_sweep:1},
     ab:[["Way of the Short Blade","+1 to Wound on all this unit's attacks vs targets within 9\" while he leads (use the toggle).","auto"],
-        ["Puretide's Teachings","Once per battle round, a Stratagem used on this unit costs 1 CP less.","man"],
+        ["Tactical Leader","Once per battle round (per army): a core Stratagem used on this unit costs 1 CP less.","man"],
+        ["Strategic Commander","Start of each battle round: gain 1CP if he is your Warlord.","man"],
         ["Independent Power","No Ethereals in the army.","info"]]},
   groups:[
     {id:"vre",name:"Sunforge Shas'vre (marker + shield drone, W5)",lbl:"2 fusion",count:1,max:1,W:5,weapons:{fusion_blaster:2,fists_crisis:1}},
@@ -397,7 +395,19 @@ const UNITS_RET = [
       ["Marker Drones","Unit has MARKERLIGHT and can Observe even after Advancing.","man"]],
   core:["Deep Strike","4+ invulnerable save"]},
 
- {id:"twinlance",name:"The Twin Lance",role:"Epic Hero · Ri'Lantar & Ri'Locai",pts:230,tags:["ftgg","tau","bs"],
+ {id:"starscythe",name:"Crisis Starscythe",role:"Battlesuits · marker drone",pts:130,tags:["ftgg","ml","tau","bs"],apUp:true,
+  buffs:[{key:"mv",label:"Target is a MONSTER or VEHICLE (no Starscythe AP)",chip:"No +1 AP",ranged:[]}],
+  stats:["10\"","5","3+","4","7+","2","–"],
+  groups:[
+    {id:"vre",name:"Starscythe Shas'vre (marker + shield drone, W5)",lbl:"2 T'au flamers",count:1,max:1,W:5,weapons:{tau_flamer:2,fists_crisis:1}},
+    {id:"ui1",name:"Starscythe Shas'ui A (marker + shield drone, W5)",lbl:"2 T'au flamers",count:1,max:1,W:5,weapons:{tau_flamer:2,fists_crisis:1}},
+    {id:"ui2",name:"Starscythe Shas'ui B (gun + shield drone, W5)",lbl:"2 T'au flamers · gun drone",count:1,max:1,W:5,weapons:{tau_flamer:2,gun_drone:1,fists_crisis:1}}],
+  ab:[["Starscythe","Ranged attacks get +1 AP, except against MONSTERS and VEHICLES (applied; use the toggle to take it off).","auto"],
+      ["Battlesuit Support System","Can shoot in a turn it Fell Back.","man"],
+      ["Marker Drones (2)","Unit has MARKERLIGHT and can Observe even after Advancing. Two drones keep it if one suit dies. Best spotter in the list: flamers gain nothing from being Guided, so it loses nothing by observing.","man"]],
+  core:["Deep Strike"]},
+
+ {id:"twinlance",name:"The Twin Lance",role:"Epic Hero · Ri'Lantar & Ri'Locai",pts:250,tags:["ftgg","tau","bs"],
   buffs:[{key:"mk",label:"Shooting the CLOSEST eligible target (Exemplars of Mont'ka)",chip:"Sustained 1 · Ignores Cover",ranged:["+Sustained Hits 1","+Ignores Cover"]}],
   stats:["10\"","6","2+","8","6+","2","4+"],
   groups:[
@@ -415,14 +425,6 @@ const UNITS_RET = [
   ab:[["Advanced Scouting","If its ranged attack hits a unit, other KROOT models re-roll Hit rolls vs that unit until end of turn (toggle it on the other Kroot cards).","man"],
       ["Fire and Fade","After shooting (if not engaged): Normal move up to 6\", then can't charge this turn.","man"]],
   core:["Lone Operative","Scouts 7\"","Stealth"]},
-
- {id:"devilfish",name:"Devilfish",role:"Dedicated Transport",pts:75,tags:["ftgg","tau"],
-  stats:["12\"","9","3+","13","7+","2","–"],
-  groups:[{id:"m",name:"Devilfish",lbl:"2 seeker missiles",count:1,max:1,W:13,weapons:{acc_burst:1,twin_pulse_carbine:2,seeker:2,armoured_hull:1}}],
-  extras:{sk1:{label:"Seeker missile 1 fired (one shot)",decWeapon:"seeker"},sk2:{label:"Seeker missile 2 fired (one shot)",decWeapon:"seeker"}},
-  ab:[["Rapid Deployment","Units can disembark after it has Advanced (they make a shock disembark move).","man"],
-      ["Transport","12 T'AU EMPIRE INFANTRY (no Battlesuits, Kroot or Vespid).","info"]],
-  core:["Deadly Demise D3"]},
 
  {id:"broadside",name:"Broadside Battlesuit",role:"Battlesuit · single Shas'vre",pts:75,tags:["ftgg","tau","bs"],
   stats:["5\"","6","2+","8","7+","2","–"],
@@ -502,7 +504,7 @@ const UNITS_RET = [
       ["Grenade launcher","Pick EMP or fusion profile before targeting.","man"]],
   core:["Scouts 7\""]},
 
- {id:"riptide",name:"Riptide Battlesuit",role:"Battlesuit",pts:215,tags:["ftgg","tau","bs"],
+ {id:"riptide",name:"Riptide Battlesuit",role:"Battlesuit",pts:205,tags:["ftgg","tau","bs"],
   buffs:[{key:"nova",label:"Nova Charge active this phase",chip:"Devastating Wounds",ranged:["+Devastating Wounds (1 weapon)"],marks:"nova"}],
   stats:["10\"","9","2+","14","7+","4","4+"],
   groups:[{id:"m",name:"Riptide",lbl:"ion accelerator · twin plasma rifle · 2 missile drones",count:1,max:1,W:14,weapons:{ion_acc_std:1,ion_acc_sc:1,twin_plasma:1,missile_drone:2,riptide_fists:1}}],
@@ -534,7 +536,8 @@ const UNITS_MK = [
   buffs:[{key:"full",label:"Target is at full Starting Strength (Fireknife)",chip:"Re-roll all hits",ranged:["+Re-roll hits"],removes:["+Re-roll hit 1s"]}],
   stats:["10\"","5","3+","4","7+","2","–"],
   leader:{name:"Commander in Enforcer Battlesuit",stats:["8\"","5","2+","8","7+","2","4+"],W:8,weapons:{cib_std:1,cib_oc:1,plasma_rifle_enf:1,fists_cmdr:1},
-    ab:[["Strategic Conqueror","Start of round 1, pick an objective. While he's on the table, friendly T'au models within range of it get +1 OC.","man"],
+    ab:[["Warlord · Strategic Commander","Start of each battle round: gain 1CP while he is your Warlord.","man"],
+        ["Strategic Conqueror","Start of round 1, pick an objective. While he's on the table, friendly T'au models within range of it get +1 OC.","man"],
         ["Enforcer Commander","Enemy ranged attacks at this unit: worsen their AP by 1 while he leads.","man"],
         ["Shield Generator","4+ invulnerable on the Commander only.","auto"],
         ["Cyclic ion blaster","Pick standard OR overcharge before targeting. Overcharge is Hazardous.","man"],
@@ -548,7 +551,7 @@ const UNITS_MK = [
       ["Weapon Support System","Ranged attacks can ignore any or all Hit roll modifiers.","man"]],
   core:["Deep Strike"]},
 
- {id:"breachers",name:"Breacher Team",role:"Battleline · Coordinated Exploitation spotter",pts:160,tags:["ftgg","ml","tau"],
+ {id:"breachers",name:"Breacher Team",role:"Battleline · Coordinated Exploitation spotter",pts:150,tags:["ftgg","ml","tau"],
   buffs:[{key:"bnc",label:"Target within range of an objective (Breach and Clear)",chip:"Re-roll wounds",ranged:["+Re-roll wounds"],melee:["+Re-roll wounds"]}],
   stats:["6\"","3","4+","1","7+","2","–"],
   leader:{name:"Cadre Fireblade",stats:["6\"","3","4+","5","7+","1","–"],W:5,weapons:{fireblade_rifle:1,ccw_fb:1},
@@ -572,7 +575,8 @@ const UNITS_MK = [
   stats:["10\"","5","3+","4","7+","2","4+"],
   leader:{name:"Commander Farsight",stats:["10\"","5","2+","8","6+","2","4+"],W:8,weapons:{hi_plasma:1,dawn_strike:1,dawn_sweep:1},
     ab:[["Way of the Short Blade","+1 to Wound on all this unit's attacks vs targets within 9\" while he leads (use the toggle).","auto"],
-        ["Puretide's Teachings","Once per battle round, a Stratagem used on this unit costs 1 CP less.","man"],
+        ["Tactical Leader","Once per battle round (per army): a core Stratagem used on this unit costs 1 CP less.","man"],
+        ["Strategic Commander","Start of each battle round: gain 1CP if he is your Warlord.","man"],
         ["Independent Power","No Ethereals in the army.","info"]]},
   groups:[
     {id:"vre",name:"Sunforge Shas'vre (marker + shield drone, W5)",lbl:"2 fusion blasters",count:1,max:1,W:5,weapons:{fusion_blaster:2,fists_crisis:1}},
@@ -582,7 +586,7 @@ const UNITS_MK = [
       ["Marker Drones","Unit has MARKERLIGHT and can Observe even after Advancing.","man"]],
   core:["Deep Strike","4+ invulnerable save"]},
 
- {id:"twinlance",name:"The Twin Lance",role:"Epic Hero · Ri'Lantar & Ri'Locai",pts:240,tags:["ftgg","tau","bs"],
+ {id:"twinlance",name:"The Twin Lance",role:"Epic Hero · Ri'Lantar & Ri'Locai",pts:250,tags:["ftgg","tau","bs"],
   buffs:[{key:"mk",label:"Shooting the CLOSEST eligible target (Exemplars of Mont'ka)",chip:"Sustained 1 · Ignores Cover",ranged:["+Sustained Hits 1","+Ignores Cover"]}],
   stats:["10\"","6","2+","8","6+","2","4+"],
   groups:[
@@ -636,7 +640,7 @@ const UNITS_MK = [
       ["Ion rifle / grenade launcher","Pick a profile before targeting. Ion rifle overcharge is Hazardous: one hazard roll per overcharged rifle, 1 mortal wound on a 1–2.","man"]],
   core:["Scouts 7\""]},
 
- {id:"riptide",name:"Riptide Battlesuit",role:"Battlesuit",pts:215,tags:["ftgg","tau","bs"],
+ {id:"riptide",name:"Riptide Battlesuit",role:"Battlesuit",pts:205,tags:["ftgg","tau","bs"],
   buffs:[{key:"nova",label:"Nova Charge active this phase",chip:"Devastating Wounds",ranged:["+Devastating Wounds (1 weapon)"],marks:"nova"}],
   stats:["10\"","9","2+","14","7+","4","4+"],
   groups:[{id:"m",name:"Riptide",lbl:"ion accelerator · twin plasma rifle · 2 missile drones",count:1,max:1,W:14,weapons:{ion_acc_std:1,ion_acc_sc:1,twin_plasma:1,missile_drone:2,riptide_fists:1}}],
@@ -670,7 +674,7 @@ const UNITS_MK = [
       ["Markerlight","This unit has MARKERLIGHT (Ignores Cover for the unit it guides).","man"]],
   core:["Infiltrators","Stealth"]},
 
- {id:"stormsurge",name:"Stormsurge",role:"Titanic Walker",pts:375,tags:["ftgg","tau"],
+ {id:"stormsurge",name:"Stormsurge",role:"Titanic Walker",pts:360,tags:["ftgg","tau"],
   buffs:[{key:"tk",label:"Target is TITANIC or TOWERING (Titan-killer)",chip:"Re-roll hits",ranged:["+Re-roll hits"]}],
   stats:["8\"","11","2+","20","7+","6","4+"],
   groups:[{id:"m",name:"Stormsurge",lbl:"pulse blast cannon · cluster rockets · destroyer missiles · 2 smart missiles · twin airbursting frag projector",count:1,max:1,W:20,weapons:{pbc_f:1,pbc_d:1,cluster:1,destroyer_m:1,twin_smart:2,twin_afp:1,footfalls:1}}],
@@ -706,20 +710,21 @@ const UNITS_KY=(()=>{
   pf.groups.find(g=>g.id==="ir").count=3; pf.groups.find(g=>g.id==="ir").max=3;
   pf.ab=pf.ab.map(a=>a[0]==="Ion rifle / grenade launcher"?[a[0],a[1].replace("one hazard roll per overcharged rifle","one hazard roll per overcharged rifle (3 rifles = up to 3 rolls)"),a[2]]:a);
   by("twinlance").bsChar=true;
-  by("twinlance").pts=250; by("riptide").pts=205; by("stormsurge").pts=360;
   for(const id of ["fireknife","sunforge"])by(id).leader.bsChar=true;
   return L;
 })();
 
 // ===================== LISTS =====================
 const LISTS={
- ret:{id:"ret",name:"Retaliation",det:"ret",dets:["ret"],detName:"Retaliation Cadre",disp:"Priority Assets",pts:1995,key:"tau-cadre-v3",units:UNITS_RET,
-   blurb:"Battlesuit brawl: Bonded Heroes gives suits +1 S within 12\" and +1 AP within 8\" all game. Kroot screen and score."},
+ ret:{id:"ret",name:"Retaliation",det:"ret",dets:["ret"],detName:"Retaliation Cadre",disp:"Priority Assets",pts:1995,key:"tau-cadre-v4",units:UNITS_RET,
+   blurb:"Battlesuit brawl: Bonded Heroes gives suits +1 S within 12\" and +1 AP within 8\" all game. Three Crisis teams (Fireknife, Sunforge, Starscythe), Kroot screen and score."},
  mk:{id:"mk",name:"Take and Hold",det:"mk",dets:["mk"],detName:"Mont'ka",variants:["mk","ky"],disp:"Take and Hold",pts:2000,key:"tau-montka-v1",units:UNITS_MK,
    blurb:"Alpha strike: rounds 1–3 every gun has Assault and Guided units get Lethal Hits. Stormsurge, Riptide and Sky Ray from range, Kroot to hold objectives."},
  ky:{id:"ky",name:"Take and Hold",det:"ky",dets:["ky","epc"],detName:"Kauyon + Prototype Cadre",disp:"Priority Assets",pts:1985,key:"tau-kauyon-v1",units:UNITS_KY,variantOf:"mk",
    blurb:"Slow burn: from round 3 every T'au gun has Sustained Hits 1 (Breachers from round 2 with the Fireblade). Battlesuit characters get +6\" range. Enforcer Warlord with Through Unity, Devastation, 3 ion rifles on the Pathfinders."},
 };
+// totals are always the sum of the unit costs
+for(const L of Object.values(LISTS))L.pts=L.units.reduce((a,u)=>a+u.pts,0);
 const LIST_KEY="tau-active-list";
 let LIST=LISTS.ret, UNITS=LIST.units, KEY=LIST.key;
 
@@ -1288,7 +1293,7 @@ const STRATS=[
   e:"Your unit embarks in that TRANSPORT (Breachers back into the Devilfish). Your opponent can then pick new charge targets.",r:"Every model in your unit must be within 3\" of the TRANSPORT, and it must have room for the whole unit."},
  {d:"ky",n:"Photon Grenades",cp:"1",t:"theirs",ph:["Charge"],c:"Kauyon – Wargear",
   w:"Your opponent's Charge phase, just after an enemy unit selects its charge targets.",tg:"One T'AU EMPIRE GRENADES unit from your army that was selected as a target of that charge.",
-  e:"That enemy unit takes a Battle-shock test, and subtracts 2 from its Charge rolls until end of phase.",r:"Your unit can't be within Engagement Range of enemy units."},
+  e:"That enemy unit takes a Battle-shock test, and subtracts 1 from its Charge rolls until end of phase.",r:"Your unit can't be within Engagement Range of enemy units."},
  {d:"ky",n:"Wall of Mirrors",cp:"1",t:"theirs",ph:["Fight"],c:"Kauyon – Battle Tactic",
   w:"End of your opponent's Fight phase.",tg:"One STEALTH, GHOSTKEEL or COMMANDER SHADOWSUN unit from your army (your Stealth Battlesuits).",
   e:"Remove it from the battlefield and place it into Strategic Reserves.",r:"It can't be within Engagement Range of enemy units."},
