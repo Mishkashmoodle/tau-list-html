@@ -251,7 +251,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   Cyan chips / ochre numbers = modifiers the app applied. <b style="color:var(--ochre)">Ochre-tagged</b> abilities are ones you still have to remember yourself.
   <br><br><button id="reset">Reset game (models, wounds, round 1, secondaries)</button>
   <br><br><button id="switchBtn2" style="color:var(--cyan)">Switch army list</button>
-  <br><br>Build: 10 Dec 2026 · December points in every list, new Retaliation list
+  <br><br>Build: 15 Dec 2026 · Devilfish now carries 2 seeker missiles
 </div>
 
 <script>
@@ -600,7 +600,8 @@ const UNITS_MK = [
 
  {id:"devilfish",name:"Devilfish",role:"Dedicated Transport",pts:75,tags:["ftgg","tau"],
   stats:["12\"","9","3+","13","7+","2","–"],
-  groups:[{id:"m",name:"Devilfish",lbl:"accelerator burst cannon · 2 twin pulse carbines",count:1,max:1,W:13,weapons:{acc_burst:1,twin_pulse_carbine:2,armoured_hull:1}}],
+  groups:[{id:"m",name:"Devilfish",lbl:"accelerator burst cannon · 2 twin pulse carbines · 2 seekers",count:1,max:1,W:13,weapons:{acc_burst:1,twin_pulse_carbine:2,seeker:2,armoured_hull:1}}],
+  extras:{sk1:{label:"Seeker missile 1 fired (one shot)",decWeapon:"seeker"},sk2:{label:"Seeker missile 2 fired (one shot)",decWeapon:"seeker"}},
   ab:[["Rapid Deployment","Units can disembark after it has Advanced (they make a shock disembark move).","man"],
       ["Transport","12 T'AU EMPIRE INFANTRY (no Battlesuits, Kroot or Vespid). Combat Debarkation (1CP) re-rolls wounds for a unit that got out this turn.","info"]],
   core:["Deadly Demise D3"]},
