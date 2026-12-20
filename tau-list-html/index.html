@@ -738,7 +738,7 @@ const LISTS={
    blurb:"Battlesuit brawl: Bonded Heroes gives suits +1 S within 12\" and +1 AP within 8\" all game. Three Crisis teams (Fireknife, Sunforge, Starscythe), Kroot screen and score."},
  mk:{id:"mk",name:"Take and Hold",det:"mk",dets:["mk"],detName:"Mont'ka",variants:["mk","ky"],disp:"Take and Hold",pts:2000,key:"tau-montka-v1",units:UNITS_MK,
    blurb:"Alpha strike: rounds 1–3 every gun has Assault and Guided units get Lethal Hits. Stormsurge, Riptide and Sky Ray from range, Kroot to hold objectives."},
- ky:{id:"ky",name:"Take and Hold",det:"ky",dets:["ky","epc"],detName:"Kauyon + Prototype Cadre",disp:"Priority Assets",pts:1985,key:"tau-kauyon-v1",units:UNITS_KY,variantOf:"mk",
+ ky:{id:"ky",name:"Take and Hold",det:"ky",dets:["ky","epc"],detName:"Kauyon + Prototype Cadre",disp:"Reconnaissance",pts:1985,key:"tau-kauyon-v1",units:UNITS_KY,variantOf:"mk",
    blurb:"Slow burn: from round 3 every T'au gun has Sustained Hits 1 (Breachers from round 2 with the Fireblade). Battlesuit characters get +6\" range. Enforcer Warlord with Through Unity, Devastation, 3 ion rifles on the Pathfinders."},
 };
 // totals are always the sum of the unit costs
@@ -1382,6 +1382,7 @@ document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.cl
 // ===================== WHAT'S NEW =====================
 // Add a new entry at the top each update (and bump VERSION in sw.js). The popup shows once per build.
 const BUILDS=[
+ {v:"v29",date:"20 Dec 2026",notes:["Kauyon list now uses the Reconnaissance disposition."]},
  {v:"v28",date:"20 Dec 2026",notes:["Fixed weapon names stacking in the middle of the screen when a unit is opened."]},
  {v:"v27",date:"16 Dec 2026",notes:[
    "Command point counter in the top bar. Tap − to spend, + to gain.",
